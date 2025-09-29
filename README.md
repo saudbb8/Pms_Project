@@ -2,7 +2,7 @@
 # Patient Management System (PMS)
 
 ## Introduction  
-This project is a **web-based Patient Management System (PMS)** developed as part of the [Course Name] assessment. The purpose of the system is to provide a simplified platform for hospitals to manage patient information, appointments, and administrative tasks.  
+This project is a **web-based Patient Management System (PMS)** developed as part of the SENG assessment. The purpose of the system is to provide a simplified platform for hospitals to manage patient information, appointments, and administrative tasks.  
 
 The PMS improves efficiency by allowing patients to register and book appointments online, while administrators can manage patient records and scheduling. The system is designed to be user-friendly, secure, and responsive.  
 
