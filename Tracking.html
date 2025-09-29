@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/tracking.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="index.html" class="nav-logo">
+                    <i class="fas fa-hospital"></i>
+                    <span>Pakenham Hospital</span>
+                </a>
+                
+                <div class="nav-menu" id="navMenu">
+                    <a href="index.html" class="nav-link active">Home</a>
+                    <a href="patient-enrolment.html" class="nav-link">Register</a>
+                    <a href="appointments.html" class="nav-link">Appointments</a>
+                    <a href="Tracking.html" class="nav-link">Tracking</a>
+                    <a href="support.html" class="nav-link">Support</a>
+                    <a href="dashboard.html" class="nav-link">Dashboard</a>
+                    <button class="login-btn" onclick="window.location.href='login.html'">Login</button>
+                </div>
+                
+                <div class="nav-toggle" id="navToggle">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <section class="checkin-section">
+            <div class="container">
+                <h2><i class="fas fa-qrcode"></i> Patient Check-In</h2>
+
+                <div class="checkin-instructions">
+                    <h3>Check-In Instructions</h3>
+                    <ul>
+                        <li><i class="fas fa-clock"></i> Please check-in 15 minutes before your appointment</li>
+                        <li><i class="fas fa-id-card"></i> Have your Patient ID or appointment confirmation ready</li>
+                        <li><i class="fas fa-mobile-alt"></i> Use any of the three check-in methods below</li>
+                        <li><i class="fas fa-bell"></i> You'll receive a notification when it's time for your appointment</li>
+                    </ul>
+                </div>
+                
+                <div class="success-message" id="successMessage">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>Check-In Successful!</h3>
+                    <p>You have been successfully checked in. Please take a seat in the waiting area. We'll call you when it's time for your appointment.</p>
+                    <button class="reset-btn" onclick="resetPage()">Check-In Another Patient</button>
+                </div>
+
+                <div id="checkinOptions" class="checkin-options">
+                    <div class="checkin-card" onclick="showCheckinMethod('qr')">
+                        <i class="fas fa-qrcode"></i>
+                        <h3>QR Code Check-in</h3>
+                        <p>Scan your appointment QR code</p>
+                    </div>
+                    <div class="checkin-card" onclick="showCheckinMethod('manual')">
+                        <i class="fas fa-keyboard"></i>
+                        <h3>Manual Check-in</h3>
+                        <p>Enter your details manually</p>
+                    </div>
+                    <div class="checkin-card" onclick="showCheckinMethod('rfid')">
+                        <i class="fas fa-id-card"></i>
+                        <h3>RFID Check-in</h3>
+                        <p>Tap your patient card</p>
+                    </div>
+                </div>
+
+                <div id="checkinForm" class="checkin-form">
+                    <div id="qrCheckin" class="checkin-method">
+                        <div class="qr-scanner">
+                            <h3>QR Code Scanner</h3>
+                            <div class="qr-frame">
+                                <div class="qr-scanning" id="qrScanning" style="display: none;"></div>
+                                <i class="fas fa-qrcode"></i>
+                                <p>Position QR code within the frame</p>
+                            </div>
+                            <button class="btn btn-primary" onclick="startQRScan()">Start Scanning</button>
+                            <button class="btn btn-outline" onclick="simulateQRSuccess()" style="margin-left: 1rem;">Simulate Scan</button>
+                        </div>
+                    </div>
+                    
+                    <div id="manualCheckin" class="checkin-method">
+                        <div class="manual-checkin-form">
+                            <h3>Manual Check-In</h3>
+                            <form id="manualForm" onsubmit="return processManualCheckin();">
+                                <div class="form-group">
+                                    <label for="patientId">Patient ID *</label>
+                                    <input type="text" id="patientId" name="patientId" required placeholder="Enter your Patient ID">
+                                </div>
+                                <div class="form-group">
+                                    <label for="appointmentId">Appointment ID (Optional)</label>
+                                    <input type="text" id="appointmentId" name="appointmentId" placeholder="Enter Appointment ID if available">
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastName">Last Name *</label>
+                                    <input type="text" id="lastName" name="lastName" required placeholder="Enter your Last Name">
+                                </div>
+                                <button type="submit" class="btn btn-primary" style="width: 100%;">Check In</button>                               
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <div id="rfidCheckin" class="checkin-method">
+                        <div class="rfid-reader">
+                            <h3>RFID Card Reader</h3>
+                            <div class="rfid-animation">
+                                <i class="fas fa-wifi"></i>
+                            </div>
+                            <p>Hold your patient card near the reader</p>
+                            <div class="rfid-status" id="rfidStatus">Ready to scan</div>
+                            <button class="btn btn-outline" onclick="simulateRFIDScan()" style="margin-top: 1rem;">Simulate Card Tap</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+   <!-- Footer -->
+    <footer style="background: #3a4556; color: white; padding: 3rem 0 1rem; margin-top: 4rem;width: 100%;">
+        <div style="max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+          
+          <!-- Column 1 -->
+          <div>
+            <h3 style="color: white; margin-bottom: 1rem;">Pakenham Hospital</h3>
+            <p style="color: #a0aec0; line-height: 1.6; margin-bottom: 1rem;">Leading healthcare with modern technology and compassionate care. Your health and wellbeing are our top priorities.</p>
+            <div style="display: flex; gap: 0.5rem;">
+              <a href="#" style="width: 36px; height: 36px; background: #667eea; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none;"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" style="width: 36px; height: 36px; background: #667eea; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none;"><i class="fab fa-twitter"></i></a>
+              <a href="#" style="width: 36px; height: 36px; background: #667eea; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none;"><i class="fab fa-instagram"></i></a>
+              <a href="#" style="width: 36px; height: 36px; background: #667eea; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none;"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+
+          <!-- Column 2 -->
+          <div>
+            <h4 style="color: white; margin-bottom: 1rem;">Quick Links</h4>
+            <ul style="list-style: none; padding: 0;">
+              <li style="margin-bottom: 0.5rem;"><a href="patient-enrolment.html" style="color: #a0aec0; text-decoration: none;">Patient Registration</a></li>
+              <li style="margin-bottom: 0.5rem;"><a href="appointments.html" style="color: #a0aec0; text-decoration: none;">Book Appointment</a></li>
+              <li style="margin-bottom: 0.5rem;"><a href="support.html" style="color: #a0aec0; text-decoration: none;">Patient Support</a></li>
+              <li style="margin-bottom: 0.5rem;"><a href="dashboard.php" style="color: #a0aec0; text-decoration: none;">Patient Dashboard</a></li>
+              <li style="margin-bottom: 0.5rem;"><a href="Tracking.html" style="color: #a0aec0; text-decoration: none;">Tracking</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 3 -->
+          <div>
+            <h4 style="color: white; margin-bottom: 1rem;">Contact Info</h4>
+            <div style="color: #a0aec0; line-height: 1.8;">
+              <p style="margin-bottom: 0.5rem;"><i class="fas fa-map-marker-alt" style="width: 20px;"></i> 123 Hospital St, Pakenham VIC 3810</p>
+              <p style="margin-bottom: 0.5rem;"><i class="fas fa-phone" style="width: 20px;"></i> (03) 1234-5678</p>
+              <p style="margin-bottom: 0.5rem;"><i class="fas fa-envelope" style="width: 20px;"></i> info@pakenhamhospital.com.au</p>
+              <p style="margin-bottom: 0.5rem;"><i class="fas fa-clock" style="width: 20px;"></i> 24/7 Emergency Services</p>
+            </div>
+          </div>
+
+          <!-- Column 4 -->
+          <div>
+            <h4 style="color: white; margin-bottom: 1rem;">Emergency</h4>
+            <div style="text-align: center; padding: 1.5rem 0;">
+              <p style="font-size: 2.5rem; font-weight: bold; color: #e2e8f0; margin-bottom: 0.5rem;">000</p>
+              <p style="color: #a0aec0; margin-bottom: 1rem; font-size: 0.9rem;">For life-threatening emergencies</p>
+              <p style="font-size: 1.25rem; font-weight: bold; color: white; margin-bottom: 0.25rem;">(03) 1234-9999</p>
+              <p style="color: #a0aec0; font-size: 0.85rem;">Hospital Emergency Department</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Copyright -->
+        <div style="max-width: 100%; margin: 2rem auto 0; padding: 1.5rem 2rem 0; border-top: 1px solid rgba(255,255,255,0.1); text-align: center;">
+          <p style="color: #a0aec0; font-size: 0.9rem;">&copy; 2025 Pakenham Hospital. All rights reserved. | <a href="#" style="color: #667eea; text-decoration: none;">Privacy Policy</a> | <a href="#" style="color: #667eea; text-decoration: none;">Terms of Service</a></p>
+        </div>
+    </footer>
+    <script src="js/Tracking.js"></script>
+</body>
+</html>

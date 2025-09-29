@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Support - Pakenham Hospital PMS</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/support.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="index.html" class="nav-logo">
+                    <i class="fas fa-hospital"></i>
+                    <span>Pakenham Hospital</span>
+                </a>
+                
+                <div class="nav-menu" id="navMenu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="patient-enrolment.html" class="nav-link">Register</a>
+                    <a href="appointments.html" class="nav-link">Appointments</a>
+                    <a href="Tracking.html" class="nav-link">Tracking</a>
+                    <a href="support.html" class="nav-link active">Support</a>
+                    <a href="dashboard.html" class="nav-link">Dashboard</a>
+                    <button class="login-btn" onclick="window.location.href='login.html'">Login</button>
+                </div>
+                
+                <div class="nav-toggle" id="navToggle">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <section class="support-section">
+            <div class="container">
+                <h2><i class="fas fa-headset"></i> Patient Support</h2>
+                
+                <div class="quick-actions">
+                    <h3>Quick Actions</h3>
+                    <div class="quick-buttons">
+                        <button class="quick-btn" onclick="sendQuickMessage('appointment help')">Appointment Help</button>
+                        <button class="quick-btn" onclick="sendQuickMessage('billing question')">Billing Question</button>
+                        <button class="quick-btn" onclick="sendQuickMessage('medical records')">Medical Records</button>
+                        <button class="quick-btn" onclick="sendQuickMessage('prescription refill')">Prescription Refill</button>
+                        <button class="quick-btn" onclick="sendQuickMessage('emergency contact')">Emergency Contact</button>
+                    </div>
+                </div>
+
+                <div class="support-grid">
+                    <div class="chatbot-section">
+                        <h3>AI Health Assistant</h3>
+                        <div class="chatbot-container">
+                            <div class="chat-header">
+                                <i class="fas fa-robot"></i>
+                                HealthBot - Online
+                            </div>
+                            <div class="chat-messages" id="chatMessages">
+                                <div class="message bot-message">
+                                    <i class="fas fa-robot"></i>
+                                    <div class="message-content">
+                                        <p>Hello! I'm your AI health assistant. How can I help you today?</p>
+                                        <div class="message-time">Just now</div>
+                                    </div>
+                                </div>
+                                <div class="message bot-message typing-indicator" id="typingIndicator">
+                                    <i class="fas fa-robot"></i>
+                                    <div class="typing-dots">
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="chat-input">
+                                <input type="text" id="chatInput" placeholder="Type your message..." maxlength="500">
+                                <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="support-options">
+                        <h3>Other Support Options</h3>
+                        <div class="support-cards">
+                            <div class="support-card">
+                                <i class="fas fa-ticket-alt"></i>
+                                <h4>Create Support Ticket</h4>
+                                <p>Submit a detailed support request for complex issues</p>
+                                <button class="btn btn-outline" onclick="createTicket()">Create Ticket</button>
+                            </div>
+                            <div class="support-card">
+                                <i class="fas fa-brain"></i>
+                                <h4>Mental Health Support</h4>
+                                <p>Schedule counseling appointment with our specialists</p>
+                                <button class="btn btn-outline" onclick="bookCounseling()">Book Session</button>
+                            </div>
+                            <div class="support-card">
+                                <i class="fas fa-briefcase"></i>
+                                <h4>Career Counseling</h4>
+                                <p>Professional guidance and career development services</p>
+                                <button class="btn btn-outline" onclick="bookCareerCounseling()">Book Session</button>
+                            </div>
+                            <div class="support-card">
+                                <i class="fas fa-phone"></i>
+                                <h4>Phone Support</h4>
+                                <p>Speak directly with our support team</p>
+                                <button class="btn btn-outline" onclick="callSupport()">Call Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-section">
+                    <h3>Frequently Asked Questions</h3>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            How do I book an appointment?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            You can book an appointment by visiting our Appointments page, selecting your preferred doctor, date, and time. You can also call our booking hotline or use our AI assistant.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            What should I bring to my appointment?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Please bring a valid ID, your insurance card, any current medications, and any relevant medical records or test results.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            How do I access my medical records?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            You can view your medical records through your patient dashboard. For physical copies, please submit a request through our support system or contact our records department.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            What are your emergency contact procedures?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            For life-threatening emergencies, call 000. For hospital emergencies, call (03) 1234-9999. Our emergency department is open 24/7.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Pakenham Hospital</h3>
+                <p>Leading healthcare with modern technology and compassionate care.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="register.html">Register</a></li>
+                    <li><a href="appointment.html">Book Appointment</a></li>
+                    <li><a href="support.html">Support</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact Info</h4>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> 123 Hospital St, Pakenham VIC</li>
+                    <li><i class="fas fa-phone"></i> (03) 1234-5678</li>
+                    <li><i class="fas fa-envelope"></i> info@pakenhamhospital.com.au</li>
+                    <li><i class="fas fa-clock"></i> 24/7 Emergency Services</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Emergency</h4>
+                <div class="emergency-info">
+                    <p class="emergency-number">000</p>
+                    <p>For life-threatening emergencies</p>
+                    <p class="hospital-emergency">(03) 1234-9999</p>
+                    <p>Hospital Emergency Dept</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Pakenham Hospital. All rights reserved. | Privacy Policy | Terms of Service</p>
+        </div>
+    </footer>
+
+    <script src="js/support.js"></script>
+</body>
+</html>
